@@ -26,7 +26,7 @@ const PlaybookCTA = ({ compact = false }: { compact?: boolean }) => (
           coaching guidance at every stage — from an honest assessment of fit to comparing real opportunities.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          PGACOACH membership resource. Included for GPG Varsity members.
+          The Players Coach membership resource. Included for GPG Varsity members.
         </p>
         <div className="mt-8 flex flex-col items-start gap-4">
           <Button asChild size="lg" className="max-w-full h-auto whitespace-normal text-left">
