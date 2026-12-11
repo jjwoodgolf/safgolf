@@ -98,7 +98,7 @@ const ScholarshipApplication = () => {
           <div className="mb-10 border-l-2 border-primary pl-6 text-muted-foreground leading-relaxed space-y-3">
             <p className="font-medium text-foreground">How funding and eligibility work</p>
             <p>Awards are based on financial need and the funds available. Every application is reviewed, but applying does not guarantee an award or placement.</p>
-            <p>Scholarships come from donations to SAF. Paid Golf Performance Group or PGACOACH purchases are separate and are not donations.</p>
+            <p>Scholarships come from donations to SAF. Paid Golf Performance Group purchases are separate and are not donations.</p>
           </div>
           <form onSubmit={handleSubmit} className="bg-card rounded-xl p-8 shadow-lg border border-border space-y-6">
             <div className="grid md:grid-cols-2 gap-4">

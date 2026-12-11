@@ -24,7 +24,7 @@ const DonatePage = () => (
           <div className="mt-8 border-l-2 border-primary pl-5 text-sm text-muted-foreground space-y-2">
             <p className="text-foreground font-medium">{ORG.legalName}</p>
             <p>501(c)(3) nonprofit · EIN {ORG.ein}</p>
-            <p>Gifts are tax-deductible to the extent allowed by law. Donations are separate from paid Golf Performance Group or PGACOACH purchases and are not payment for goods or services.</p>
+            <p>Gifts are tax-deductible to the extent allowed by law. Donations are separate from paid Golf Performance Group purchases and are not payment for goods or services.</p>
           </div>
         </div>
         <DonationCard />

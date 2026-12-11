@@ -40,8 +40,8 @@ const Scholarships = () => (
         ))}
       </ol>
       <p className="mt-10 text-muted-foreground max-w-3xl leading-relaxed">
-        Applying does not guarantee an award. Donations to SAF are separate from paid Golf Performance Group or
-        PGACOACH purchases, and a donation never buys placement or an award.
+        Applying does not guarantee an award. Donations to SAF are separate from paid Golf Performance Group
+        purchases, and a donation never buys placement or an award.
       </p>
     </Section>
 
