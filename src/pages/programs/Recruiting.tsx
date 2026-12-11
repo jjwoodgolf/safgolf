@@ -10,7 +10,7 @@ const Recruiting = () => (
   <Layout>
     <SEO
       title="College Golf Recruiting | The Student Athlete Foundation"
-      description="Six simple steps to college golf recruiting, and the College Recruiting Playbook from PGACOACH."
+      description="Six simple steps to college golf recruiting, and the College Recruiting Playbook from The Players Coach."
       path="/programs/recruiting"
     />
     <PageHeader

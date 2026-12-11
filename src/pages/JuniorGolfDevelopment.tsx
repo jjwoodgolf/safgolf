@@ -46,7 +46,7 @@ const JuniorGolfDevelopment = () => (
       </div>
       <p className="mt-8 text-sm text-muted-foreground max-w-3xl">
         Current schedules and enrollment for paid Varsity membership are handled by Golf Performance Group. Paid GPG or
-        PGACOACH purchases are separate from donations to SAF.
+        The Players Coach purchases are separate from donations to SAF.
       </p>
     </Section>
 

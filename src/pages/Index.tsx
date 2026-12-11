@@ -110,7 +110,7 @@ const Index = () => (
           </p>
           <p>
             Families apply based on financial need. Available funding and an eligibility review determine each
-            award. Donations to SAF are separate from paid Golf Performance Group or PGACOACH purchases.
+            award. Donations to SAF are separate from paid Golf Performance Group or The Players Coach purchases.
           </p>
           <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 pt-4 text-base text-foreground">
             {varsity.map((v) => (
