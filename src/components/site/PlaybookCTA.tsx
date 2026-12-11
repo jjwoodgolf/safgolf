@@ -1,7 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
-export const PLAYBOOK_URL = "https://pgacoach.ai/course/college-recruiting-playbook/";
 export const RECRUITING_COACH_URL = "https://golfrecruitingcoach.com/";
 
 const steps = [
@@ -25,16 +23,8 @@ const PlaybookCTA = ({ compact = false }: { compact?: boolean }) => (
           JJ Wood's College Recruiting Playbook walks families through the process step by step, with templates and
           coaching guidance at every stage — from an honest assessment of fit to comparing real opportunities.
         </p>
-        <p className="mt-3 text-sm text-muted-foreground">
-          The Players Coach membership resource. Included for GPG Varsity members.
-        </p>
-        <div className="mt-8 flex flex-col items-start gap-4">
-          <Button asChild size="lg" className="max-w-full h-auto whitespace-normal text-left">
-            <a href={PLAYBOOK_URL} target="_blank" rel="noopener noreferrer">
-              Explore the College Recruiting Playbook <ArrowUpRight className="h-4 w-4 ml-1 shrink-0" />
-            </a>
-          </Button>
-          {!compact && (
+        {!compact && (
+          <div className="mt-5">
             <a
               href={RECRUITING_COACH_URL}
               target="_blank"
@@ -43,8 +33,8 @@ const PlaybookCTA = ({ compact = false }: { compact?: boolean }) => (
             >
               More at GolfRecruitingCoach.com <ArrowUpRight className="h-4 w-4" />
             </a>
-          )}
-        </div>
+          </div>
+        )}
       </div>
       <ol className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-border border border-border rounded-sm overflow-hidden">
         {steps.map((s, i) => (
