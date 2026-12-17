@@ -1,25 +1,21 @@
 project_id = "ausieeygflksivifrlcy"
 
-[functions.submit-contact]
-verify_jwt = false
-
-[functions.create-donation-checkout]
-verify_jwt = false
-
-[functions.verify-donation]
-verify_jwt = false
-
-[functions.submit-application]
-verify_jwt = false
-
-[functions.stripe-webhook]
-verify_jwt = false
-
-[functions.receipt-worker]
-verify_jwt = false
-
-[functions.donor-portal]
-verify_jwt = false
-
-[functions.resend-receipt]
-verify_jwt = false
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.create-donation-checkout]
+    verify_jwt = false
+  [functions.donor-portal]
+    verify_jwt = false
+  [functions.receipt-worker]
+    verify_jwt = false
+  [functions.resend-receipt]
+    verify_jwt = false
+  [functions.stripe-webhook]
+    verify_jwt = false
+  [functions.submit-application]
+    verify_jwt = false
+  [functions.submit-contact]
+    verify_jwt = false
+  [functions.verify-donation]
+    verify_jwt = false
