@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -20,6 +20,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -43,6 +44,7 @@ export type Database = {
           phone: string | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -90,6 +92,7 @@ export type Database = {
           submission_started_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           attempts?: number
@@ -159,7 +162,7 @@ export type Database = {
           frequency: string
           id: string
           message: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           paid_at: string | null
           status: string
           stripe_customer_id: string | null
@@ -171,6 +174,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           cover_fees?: boolean
@@ -181,7 +185,7 @@ export type Database = {
           frequency?: string
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           paid_at?: string | null
           status?: string
           stripe_customer_id?: string | null
@@ -203,7 +207,7 @@ export type Database = {
           frequency?: string
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           paid_at?: string | null
           status?: string
           stripe_customer_id?: string | null
@@ -222,15 +226,16 @@ export type Database = {
           created_at: string
           email: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           source: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           source?: string | null
           status?: string
         }
@@ -238,7 +243,7 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           source?: string | null
           status?: string
         }
@@ -254,6 +259,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -282,13 +288,14 @@ export type Database = {
           applicant_user_id: string | null
           created_at: string
           id: string
-          metadata: Json
-          payload: Json
+          metadata: NonNullable<Json>
+          payload: NonNullable<Json>
           program: Database["public"]["Enums"]["program_type"]
           reviewer_notes: string | null
           status: Database["public"]["Enums"]["application_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           applicant_email: string
           applicant_name: string
@@ -296,8 +303,8 @@ export type Database = {
           applicant_user_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
-          payload?: Json
+          metadata?: NonNullable<Json>
+          payload?: NonNullable<Json>
           program: Database["public"]["Enums"]["program_type"]
           reviewer_notes?: string | null
           status?: Database["public"]["Enums"]["application_status"]
@@ -310,8 +317,8 @@ export type Database = {
           applicant_user_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
-          payload?: Json
+          metadata?: NonNullable<Json>
+          payload?: NonNullable<Json>
           program?: Database["public"]["Enums"]["program_type"]
           reviewer_notes?: string | null
           status?: Database["public"]["Enums"]["application_status"]
@@ -328,9 +335,10 @@ export type Database = {
           id: string
           interest_tier: string | null
           message: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           contact_name: string
@@ -339,7 +347,7 @@ export type Database = {
           id?: string
           interest_tier?: string | null
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           phone?: string | null
         }
         Update: {
@@ -350,7 +358,7 @@ export type Database = {
           id?: string
           interest_tier?: string | null
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           phone?: string | null
         }
         Relationships: []
@@ -365,6 +373,7 @@ export type Database = {
           status: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -392,6 +401,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -414,10 +424,11 @@ export type Database = {
           id: string
           interest_areas: string[] | null
           message: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           availability?: string | null
           created_at?: string
@@ -425,7 +436,7 @@ export type Database = {
           id?: string
           interest_areas?: string[] | null
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           name: string
           phone?: string | null
         }
@@ -436,7 +447,7 @@ export type Database = {
           id?: string
           interest_areas?: string[] | null
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           name?: string
           phone?: string | null
         }
