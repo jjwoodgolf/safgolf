@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { BREVO_API_URL, buildContactNotification, sendBrevoEmail } from "../_shared/notify.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -6,9 +7,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const BREVO_API_URL = "https://api.brevo.com/v3";
 const BREVO_LIST_ID = 27;
-const NOTIFICATION_EMAIL = "jj@gpghouston.com";
 
 async function addBrevoContact(apiKey: string, contact: { name: string; email: string; phone: string | null }) {
   try {
@@ -32,48 +31,10 @@ async function addBrevoContact(apiKey: string, contact: { name: string; email: s
     });
 
     if (!res.ok) {
-      const body = await res.text();
-      console.error(`Brevo add contact failed [${res.status}]: ${body}`);
+      console.error(`[submit-contact] list add failed: status ${res.status}`);
     }
   } catch (err) {
-    console.error("Brevo add contact error:", err);
-  }
-}
-
-async function sendBrevoNotification(
-  apiKey: string,
-  submission: { name: string; email: string; phone: string | null; subject: string; message: string }
-) {
-  try {
-    const res = await fetch(`${BREVO_API_URL}/smtp/email`, {
-      method: "POST",
-      headers: {
-        "api-key": apiKey,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        sender: { name: "SAF Website", email: NOTIFICATION_EMAIL },
-        to: [{ email: NOTIFICATION_EMAIL, name: "SAF Admin" }],
-        subject: `New Contact Form: ${submission.subject}`,
-        htmlContent: `
-          <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${submission.name}</p>
-          <p><strong>Email:</strong> ${submission.email}</p>
-          <p><strong>Phone:</strong> ${submission.phone || "Not provided"}</p>
-          <p><strong>Subject:</strong> ${submission.subject}</p>
-          <p><strong>Message:</strong></p>
-          <p>${submission.message.replace(/\n/g, "<br>")}</p>
-        `,
-      }),
-    });
-
-    if (!res.ok) {
-      const body = await res.text();
-      console.error(`Brevo send email failed [${res.status}]: ${body}`);
-    }
-  } catch (err) {
-    console.error("Brevo send email error:", err);
+    console.error(`[submit-contact] list add failed: ${err instanceof Error ? err.name : "network error"}`);
   }
 }
 
@@ -146,7 +107,7 @@ Deno.serve(async (req) => {
     if (brevoApiKey) {
       await Promise.allSettled([
         addBrevoContact(brevoApiKey, sanitized),
-        sendBrevoNotification(brevoApiKey, sanitized),
+        sendBrevoEmail(brevoApiKey, buildContactNotification(sanitized), "submit-contact"),
       ]);
     } else {
       console.warn("BREVO_API_KEY not configured, skipping Brevo integration");

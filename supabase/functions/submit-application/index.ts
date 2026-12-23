@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { buildApplicantConfirmation, buildApplicationAdminNotice, sendBrevoEmail } from "../_shared/notify.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -8,8 +9,6 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const BREVO_API_URL = "https://api.brevo.com/v3";
-const NOTIFICATION_EMAIL = "jj@gpghouston.com";
 
 const payloadSchema = z.object({}).passthrough();
 
@@ -20,37 +19,6 @@ const bodySchema = z.object({
   applicant_phone: z.string().max(50).optional().default(""),
   payload: payloadSchema,
 });
-
-async function sendBrevoEmail(apiKey: string, args: { to: string; name: string; subject: string; html: string }) {
-  try {
-    const res = await fetch(`${BREVO_API_URL}/smtp/email`, {
-      method: "POST",
-      headers: {
-        "api-key": apiKey,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        sender: { name: "Student Athlete Foundation", email: NOTIFICATION_EMAIL },
-        to: [{ email: args.to, name: args.name }],
-        subject: args.subject,
-        htmlContent: args.html,
-      }),
-    });
-    if (!res.ok) {
-      const text = await res.text();
-      console.error(`Brevo email failed [${res.status}]: ${text}`);
-    }
-  } catch (err) {
-    console.error("Brevo email error:", err);
-  }
-}
-
-function formatPayload(payload: Record<string, unknown>) {
-  return Object.entries(payload)
-    .map(([k, v]) => `<li><strong>${k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}:</strong> ${String(v).replace(/\n/g, "<br>")}</li>`)
-    .join("");
-}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -97,38 +65,9 @@ serve(async (req) => {
 
     const brevoApiKey = Deno.env.get("BREVO_API_KEY");
     if (brevoApiKey) {
-      const programTitle =
-        body.program === "scholarship"
-          ? "Scholarship & Mentorship"
-          : body.program === "veteran"
-          ? "Veterans Clinic"
-          : "Junior Golf Program";
-
       await Promise.allSettled([
-        sendBrevoEmail(brevoApiKey, {
-          to: body.applicant_email,
-          name: body.applicant_name,
-          subject: `SAF Application Received — ${programTitle}`,
-          html: `
-            <p>Hi ${body.applicant_name.split(" ")[0]},</p>
-            <p>We have received your application for the <strong>${programTitle}</strong> program. A member of our team will review it and be in touch within 2-3 business days.</p>
-            <p>Thank you for being part of the Student Athlete Foundation.</p>
-            <p>— SAF Team</p>
-          `,
-        }),
-        sendBrevoEmail(brevoApiKey, {
-          to: NOTIFICATION_EMAIL,
-          name: "SAF Admin",
-          subject: `New ${programTitle} Application`,
-          html: `
-            <h2>New Application Submission</h2>
-            <p><strong>Program:</strong> ${programTitle}</p>
-            <p><strong>Name:</strong> ${body.applicant_name}</p>
-            <p><strong>Email:</strong> ${body.applicant_email}</p>
-            <p><strong>Phone:</strong> ${body.applicant_phone || "Not provided"}</p>
-            <ul>${formatPayload(body.payload)}</ul>
-          `,
-        }),
+        sendBrevoEmail(brevoApiKey, buildApplicantConfirmation(body), "submit-application:confirmation"),
+        sendBrevoEmail(brevoApiKey, buildApplicationAdminNotice(body), "submit-application:admin"),
       ]);
     } else {
       console.warn("BREVO_API_KEY not configured, skipping application emails");
